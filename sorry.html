@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I'm Sorry ❤️</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Itsy+Bitsy&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      overflow-x:hidden;
+      background:#fff0f6;
+      color:white;
+      width:100%;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    /* WHOLE PAGE HEART EFFECT */
+    .bg-hearts{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .bg-hearts span{
+      position:absolute;
+      bottom:-100px;
+      color:rgba(255,255,255,0.7);
+      animation:bgfloat linear infinite;
+    }
+
+    @keyframes bgfloat{
+      0%{
+        transform:translateY(0) scale(0);
+        opacity:0;
+      }
+
+      10%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120vh) scale(1.4);
+        opacity:0;
+      }
+    }
+
+    .hero,
+    .section,
+    .final,
+    .login-screen,
+    .popup{
+      position:relative;
+      z-index:2;
+    }
+
+    /* LOGIN */
+    .login-screen{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      background:linear-gradient(to bottom,#ffc1d9,#ffe4ee,#fff0f6);
+    }
+
+    .login-box{
+      width:100%;
+      max-width:340px;
+      padding:30px 22px;
+      border-radius:30px;
+      backdrop-filter:blur(20px);
+      background:rgba(255,255,255,0.35);
+      border:1px solid rgba(255,255,255,0.4);
+      box-shadow:0 10px 40px rgba(255,105,180,0.2);
+      text-align:center;
+    }
+
+    .heart{
+      font-size:55px;
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+      0%,100%{
+        transform:scale(1);
+      }
+
+      50%{
+        transform:scale(1.1);
+      }
+    }
+
+    .login-title{
+      color:#ff4f8b;
+      font-size:32px;
+      margin-top:10px;
+      font-family:'Itsy Bitsy', cursive;
+    }
+
+    .login-sub{
+      color:#ff6ca5;
+      margin:10px 0 25px;
+      font-size:14px;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:18px;
+      margin-bottom:15px;
+      background:rgba(255,255,255,0.7);
+      outline:none;
+      font-size:15px;
+      color:#ff4f8b;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:18px;
+      background:#ff4f8b;
+      color:white;
+      font-weight:600;
+      font-size:15px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:active{
+      transform:scale(0.95);
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      background:linear-gradient(to bottom,#ffb6cf,#ffd8e7,#fff0f6);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+      padding:25px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .bouquet{
+      font-size:75px;
+      animation:bouquet 4s infinite;
+    }
+
+    @keyframes bouquet{
+      0%,100%{
+        transform:scale(1) rotate(0deg);
+      }
+
+      50%{
+        transform:scale(1.08) rotate(2deg);
+      }
+    }
+
+    .hero h1{
+      font-size:52px;
+      color:#ff3c84;
+      margin-top:20px;
+      font-family:'Itsy Bitsy', cursive;
+      line-height:1.1;
+    }
+
+    .hero p{
+      color:#ff5b98;
+      margin-top:15px;
+      font-size:19px;
+      max-width:320px;
+      line-height:1.6;
+    }
+
+    .scroll{
+      position:absolute;
+      bottom:20px;
+      font-size:28px;
+      color:#ff5b98;
+      animation:updown 2s infinite;
+    }
+
+    @keyframes updown{
+      0%,100%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(10px);
+      }
+    }
+
+    /* SECTION */
+    .section{
+      padding:70px 18px;
+      text-align:center;
+    }
+
+    .glass{
+      background:rgba(255,255,255,0.3);
+      border:1px solid rgba(255,255,255,0.4);
+      backdrop-filter:blur(20px);
+      border-radius:35px;
+      padding:30px 22px;
+      max-width:350px;
+      margin:auto;
+      box-shadow:0 10px 40px rgba(255,105,180,0.2);
+    }
+
+    .glass p{
+      color:#ff4f8b;
+      line-height:2;
+      font-size:15px;
+    }
+
+    .memory-title{
+      font-size:34px;
+      color:#ff4f8b;
+      margin-bottom:30px;
+      font-family:'Itsy Bitsy', cursive;
+      line-height:1.3;
+    }
+
+    .memory-cards{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .memory-card{
+      width:95px;
+      height:125px;
+      border-radius:25px;
+      overflow:hidden;
+      background:white;
+      animation:floatcard 3s infinite;
+      box-shadow:0 8px 20px rgba(255,105,180,0.2);
+    }
+
+    .memory-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .memory-card:nth-child(2){
+      animation-delay:0.5s;
+    }
+
+    .memory-card:nth-child(3){
+      animation-delay:1s;
+    }
+
+    @keyframes floatcard{
+      0%,100%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    /* DATE */
+    .date-card{
+      background:linear-gradient(to bottom,rgba(255,182,193,0.5),rgba(255,255,255,0.3));
+      border-radius:35px;
+      padding:35px 22px;
+      max-width:350px;
+      margin:auto;
+      backdrop-filter:blur(20px);
+      box-shadow:0 0 40px rgba(255,105,180,0.25);
+    }
+
+    .date-card h2{
+      color:#ff3c84;
+      font-size:32px;
+      line-height:1.5;
+      font-family:'Itsy Bitsy', cursive;
+    }
+
+    .btns{
+      margin-top:28px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .popup{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.3);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:999;
+      display:none;
+      padding:20px;
+    }
+
+    .popup-box{
+      background:white;
+      padding:30px 20px;
+      border-radius:30px;
+      text-align:center;
+      width:100%;
+      max-width:280px;
+    }
+
+    .popup-box h2{
+      color:#ff4f8b;
+      margin-top:10px;
+      font-family:'Itsy Bitsy', cursive;
+      font-size:28px;
+    }
+
+    /* HEART EXPLOSION */
+    .explosion-heart{
+      position:fixed;
+      bottom:0;
+      color:#ff4f8b;
+      animation:explode 3s forwards;
+      z-index:999;
+    }
+
+    @keyframes explode{
+      0%{
+        opacity:1;
+        transform:translateY(0) scale(0);
+      }
+
+      100%{
+        opacity:0;
+        transform:translateY(-700px) scale(1.5);
+      }
+    }
+
+    /* FINAL */
+    .final{
+      min-height:100vh;
+      background:linear-gradient(to bottom,#ff5f9e,#b31257);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+      padding:25px;
+      overflow:hidden;
+    }
+
+    .final h1{
+      font-size:55px;
+      font-family:'Itsy Bitsy', cursive;
+      margin-bottom:25px;
+      animation:pulse 2s infinite;
+      line-height:1.2;
+    }
+
+    .gif{
+      width:100%;
+      max-width:260px;
+      border-radius:30px;
+      border:4px solid #ffd4e5;
+      box-shadow:0 10px 40px rgba(255,255,255,0.2);
+    }
+
+    .final p{
+      margin-top:25px;
+      font-size:18px;
+      line-height:1.8;
+      max-width:320px;
+    }
+
+    /* MOBILE */
+    @media(max-width:480px){
+
+      .hero h1{
+        font-size:44px;
+      }
+
+      .memory-title{
+        font-size:30px;
+      }
+
+      .date-card h2{
+        font-size:28px;
+      }
+
+      .final h1{
+        font-size:48px;
+      }
+
+      .glass p{
+        font-size:14px;
+      }
+
+      .hero p,
+      .final p{
+        font-size:16px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<div class="bg-hearts">
+
+  <span style="left:5%; font-size:20px; animation-duration:8s;">❤️</span>
+  <span style="left:12%; font-size:28px; animation-duration:11s; animation-delay:2s;">💖</span>
+  <span style="left:20%; font-size:18px; animation-duration:9s; animation-delay:4s;">💕</span>
+  <span style="left:30%; font-size:26px; animation-duration:13s; animation-delay:1s;">💗</span>
+  <span style="left:40%; font-size:22px; animation-duration:10s; animation-delay:3s;">❤️</span>
+  <span style="left:52%; font-size:30px; animation-duration:15s; animation-delay:5s;">💞</span>
+  <span style="left:65%; font-size:18px; animation-duration:9s; animation-delay:2s;">💕</span>
+  <span style="left:75%; font-size:24px; animation-duration:12s; animation-delay:6s;">💖</span>
+  <span style="left:85%; font-size:20px; animation-duration:10s; animation-delay:4s;">❤️</span>
+  <span style="left:93%; font-size:26px; animation-duration:14s; animation-delay:1s;">💘</span>
+
+</div>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginPage">
+
+  <div class="login-box">
+
+    <div class="heart">❤️</div>
+
+    <div class="login-title">
+      Private Love Letter
+    </div>
+
+    <div class="login-sub">
+      Sign in to open something special 💌
+    </div>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">
+      Open My Heart ❤️
+    </button>
+
+  </div>
+
+</div>
+
+<!-- WEBSITE -->
+<div id="mainWebsite" class="hidden">
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="bouquet">💐</div>
+
+    <h1>I’m Sorry ❤️</h1>
+
+    <p>
+      For whatever happened today…
+    </p>
+
+    <div class="scroll">↓</div>
+
+  </section>
+
+  <!-- APOLOGY -->
+  <section class="section">
+
+    <div class="glass">
+
+      <p>
+        I know I make a lot of mistakes sometimes… <br><br>
+
+        But I’m truly trying to improve myself and become better for us. <br><br>
+
+        I never want a bad moment to become bigger than our love. <br><br>
+
+        You mean too much to me ❤️
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- MEMORIES -->
+  <section class="section">
+
+   <!-- VIDEOS -->
+<section class="section">
+
+  <div class="memory-title">
+    Our Cute Moments Together 🎥💕
+  </div>
+
+  <div class="video-cards">
+
+    <video controls class="love-video">
+      <source src="V1.mp4" type="video/mp4">
+    </video>
+
+    <video controls class="love-video">
+      <source src="V2.mp4" type="video/mp4">
+    </video>
+
+    <video controls class="love-video">
+      <source src="V3.mp4" type="video/mp4">
+    </video>
+
+  </div>
+
+</section>
+
+  </section>
+
+  <!-- DATE -->
+  <section class="section">
+
+    <div class="date-card">
+
+      <h2>
+        Would you like to come on a date with me on 21 May? 🌸
+      </h2>
+
+      <div class="btns">
+
+        <button onclick="yesClicked()">
+          Yes ❤️
+        </button>
+
+        <button onclick="yesClicked()">
+          Of Course 💕
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FINAL -->
+  <section class="final">
+
+    <h1>I LOVE YOU ❤️</h1>
+
+    <img
+      class="gif"
+      src="db.gif"
+    />
+
+    <p>
+      No matter what happens… <br>
+      it’ll always be you ❤️
+    </p>
+
+  </section>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+
+  <div class="popup-box">
+
+    <div style="font-size:50px;">💖</div>
+
+    <h2>
+      Best date ever incoming 💕
+    </h2>
+
+  </div>
+
+</div>
+
+<script>
+
+function login(){
+
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+
+  if(user.toLowerCase() === "dudububu" && pass === "kavyamaharani"){
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("mainWebsite").classList.remove("hidden");
+
+  } else {
+
+    alert("Wrong username or password ❤️");
+
+  }
+}
+
+function yesClicked(){
+
+  const popup = document.getElementById("popup");
+
+  popup.style.display = "flex";
+
+  for(let i=0;i<40;i++){
+
+    const heart = document.createElement("div");
+
+    heart.innerHTML = "❤️";
+
+    heart.classList.add("explosion-heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (Math.random()*25 + 15) + "px";
+
+    heart.style.animationDuration = (Math.random()*2 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.remove();
+    },3000);
+  }
+
+  setTimeout(()=>{
+    popup.style.display = "none";
+  },3000);
+}
+
+</script>
+
+</body>
+</html>
